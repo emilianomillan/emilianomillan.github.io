@@ -10,7 +10,7 @@
 <meta name="theme-color" content="#eef0f2">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/anybody.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=11">
 <script>document.documentElement.classList.add("js")</script>
 </head>
 <body>
@@ -51,11 +51,11 @@
             <p class="desc">Mi trabajo es que cada decisión tenga un número detrás. Armé el simulador de precios para Uber Eats, Didi y Rappi, el modelo que define cuántos baristas necesita cada sucursal y la forma de repartir la nómina entre todas.</p>
           </div>
           <div class="spill" aria-hidden="true">
-            <svg class="puddle" viewBox="0 0 220 24"><path d="M2 20 C 30 6, 70 4, 110 9 C 150 3, 190 8, 218 18 C 200 23, 30 24, 2 20 Z"/></svg>
-            <svg class="drop d1" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
-            <svg class="drop d2" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
-            <svg class="drop d3" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5"/></svg>
-            <svg class="cup" viewBox="0 0 64 92">
+            <svg class="puddle" viewBox="0 0 220 24" width="200" height="22"><path d="M2 20 C 30 6, 70 4, 110 9 C 150 3, 190 8, 218 18 C 200 23, 30 24, 2 20 Z"/></svg>
+            <svg class="drop d1" viewBox="0 0 10 10" width="8" height="8"><circle cx="5" cy="5" r="5"/></svg>
+            <svg class="drop d2" viewBox="0 0 10 10" width="8" height="8"><circle cx="5" cy="5" r="5"/></svg>
+            <svg class="drop d3" viewBox="0 0 10 10" width="8" height="8"><circle cx="5" cy="5" r="5"/></svg>
+            <svg class="cup" viewBox="0 0 64 92" width="46" height="66">
               <path class="cup-body" d="M10 22 L54 22 L48 90 L16 90 Z"/>
               <path class="cup-sleeve" d="M12.6 44 L51.4 44 L49.6 66 L14.4 66 Z"/>
               <rect class="cup-lid" x="6" y="12" width="52" height="10" rx="3"/>
@@ -89,36 +89,16 @@
             <p class="desc">La conferencia de analítica deportiva del ITAM. Como organizador llevo la logística de punta a punta, desde accesos, movilidad y ponentes hasta la operación del día del evento, el registro de asistentes y los reportes al cierre.</p>
           </div>
         </li>
-      </ol>
-    </section>
-
-    <section class="cv-section">
-      <h2>Investigación</h2>
-      <ol class="slides">
-        <li class="slide">
-          <div class="fig">
-            <span class="big">2</span>
-            <span class="fig-label">papers de investigación</span>
-          </div>
-          <div class="info">
-            <p class="when">Hoy</p>
-            <h3>Colaborador</h3>
-            <p class="org">Datos México</p>
-            <p class="desc">Observatorio de datos que nació de un proyecto de clase, al juntar varias bases públicas en una sola investigación. Desde ahí colaboro en papers académicos, uno sobre el sistema de pensiones para el Premio Amafore y otro sobre seguros.</p>
-          </div>
-        </li>
         <li class="slide">
           <div class="fig">
             <span class="big">100k</span>
-            <span class="fig-label">trabajadores sintéticos</span>
-            <div class="span" aria-hidden="true"><span>2026</span><i></i><span>2070</span></div>
-            <span class="viz-caption">44 años simulados.</span>
+            <span class="fig-label">trabajadores simulados</span>
           </div>
           <div class="info">
             <p class="when">2026</p>
             <h3>Coautor</h3>
-            <p class="org">Paper para el Premio Amafore 2026</p>
-            <p class="desc">Un equipo de siete autores entre Datos México y el ITAM midiendo qué tan suficiente y qué tan sostenible es el sistema de pensiones en México. El motor es un microsimulador de 100,000 trabajadores con datos de ENOE, CONSAR e IMSS, y mi sección mide las tasas de reemplazo por género, densidad de cotización y cohorte.</p>
+            <p class="org">Paper para el Premio Amafore 2026, Datos México</p>
+            <p class="desc">Paper sobre la suficiencia y la sostenibilidad del sistema de pensiones en México, construido sobre un microsimulador de 100,000 trabajadores con datos de ENOE, CONSAR e IMSS. Mi sección mide las tasas de reemplazo por género, densidad de cotización y cohorte.</p>
           </div>
         </li>
       </ol>
@@ -180,7 +160,6 @@
         <li><a href="mailto:emillang@itam.mx">emillang@itam.mx</a></li>
         <li><a href="https://www.linkedin.com/in/emiliano-sebastián-millán-giffard-911635370" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/emilianomillan" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="cv.pdf" target="_blank" rel="noopener">CV en PDF</a></li>
       </ul>
     </footer>
   </div>
@@ -215,44 +194,6 @@
     <section class="panel sun">
       <h2 class="day-title">Domingo</h2>
       <p class="lead">Los domingos de carrera no se negocian. Lo que me engancha es la estrategia, pues muchas carreras se ganan en el muro de pits y no en la pista.</p>
-
-      <details class="dummies">
-        <summary>¿No sabes de F1? <span>F1 para dummies</span></summary>
-        <div class="dummies-body">
-          <p class="dummies-intro">Una carrera de F1 es un problema de optimización con 20 autos. Por reglamento, en seco cada piloto tiene que usar al menos dos compuestos de llanta, así que toda la estrategia gira alrededor de cuándo parar y con qué llanta salir.</p>
-          <ul class="tyres">
-            <li>
-              <span class="tyre soft" aria-hidden="true"></span>
-              <h3>Blando</h3>
-              <p>Máximo agarre y poca vida. Es la llanta para atacar o para la calificación.</p>
-            </li>
-            <li>
-              <span class="tyre medium" aria-hidden="true"></span>
-              <h3>Medio</h3>
-              <p>El equilibrio entre ritmo y duración, y casi siempre la base de la estrategia.</p>
-            </li>
-            <li>
-              <span class="tyre hard" aria-hidden="true"></span>
-              <h3>Duro</h3>
-              <p>Más lenta, pero aguanta lo suficiente para resolver la carrera con una sola parada.</p>
-            </li>
-          </ul>
-          <dl class="board">
-            <div>
-              <dt>Undercut</dt>
-              <dd>Parar antes que el rival y aprovechar que la llanta nueva es más rápida para quedar delante cuando él pare.</dd>
-            </div>
-            <div>
-              <dt>Overcut</dt>
-              <dd>La jugada contraria. Quedarse afuera con pista libre mientras el rival pierde tiempo en tráfico o calentando llantas.</dd>
-            </div>
-            <div>
-              <dt>Safety car</dt>
-              <dd>Con el pelotón a velocidad reducida, una parada cuesta casi la mitad del tiempo. El muro tiene segundos para decidir y ahí se ganan y se pierden carreras.</dd>
-            </div>
-          </dl>
-        </div>
-      </details>
 
       <div class="favs">
         <h3 class="favs-title">¿Sí sabes? Mis favoritos son…</h3>
@@ -324,6 +265,6 @@
   </div>
 </div>
 
-<script src="main.js"></script>
+<script src="main.js?v=11"></script>
 </body>
 </html>
