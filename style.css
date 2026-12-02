@@ -207,6 +207,78 @@ html:not(.js) body { padding-bottom: 0; }
   font-size: 0.875rem;
   font-variation-settings: "wdth" 90, "wght" 560;
 }
+.sede { position: relative; }
+.spill {
+  position: absolute;
+  right: 0;
+  bottom: 0;
+  width: min(340px, 100%);
+  height: 120px;
+  pointer-events: none;
+}
+.cup {
+  position: absolute;
+  right: 24px;
+  bottom: 0;
+  width: 46px;
+  transform-origin: 0% 100%;
+  pointer-events: auto;
+  cursor: pointer;
+}
+.cup-body { fill: var(--bg); stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.cup-sleeve { fill: var(--accent); }
+.cup-lid { fill: var(--ink); }
+.puddle {
+  position: absolute;
+  right: 40px;
+  bottom: -10px;
+  width: 200px;
+  fill: #6f4a2f;
+  transform: scaleX(0);
+  transform-origin: 100% 50%;
+  opacity: 0;
+}
+.drop {
+  position: absolute;
+  right: 60px;
+  bottom: 30px;
+  width: 8px;
+  fill: #6f4a2f;
+  opacity: 0;
+}
+.spill.go .cup { animation: tip 1s cubic-bezier(.5,0,.75,0) forwards; }
+.spill.go .puddle { animation: puddle 700ms ease-out 820ms forwards; }
+.spill.go .d1 { animation: drop1 600ms ease-out 760ms forwards; }
+.spill.go .d2 { animation: drop2 650ms ease-out 800ms forwards; }
+.spill.go .d3 { animation: drop3 550ms ease-out 840ms forwards; }
+@keyframes tip {
+  0% { transform: rotate(0); }
+  18% { transform: rotate(9deg); }
+  34% { transform: rotate(-7deg); }
+  48% { transform: rotate(4deg); }
+  100% { transform: translate(-6px, 4px) rotate(-96deg); }
+}
+@keyframes puddle { to { transform: scaleX(1); opacity: 0.92; } }
+@keyframes drop1 { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(-90px, 34px); } }
+@keyframes drop2 { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(-140px, 28px); } }
+@keyframes drop3 { 0% { opacity: 1; transform: translate(0, 0); } 100% { opacity: 0; transform: translate(-60px, 38px); } }
+
+.span {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  max-width: 260px;
+  margin-top: 24px;
+  font-size: 0.875rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.span i {
+  flex: 1;
+  height: 6px;
+  border-radius: 3px;
+  background: linear-gradient(90deg, var(--ink), var(--accent));
+}
 .viz-caption { margin-top: 8px; color: var(--muted); font-size: 0.875rem; }
 .when {
   color: var(--muted);
@@ -686,6 +758,9 @@ html:not(.js) body { padding-bottom: 0; }
 }
 
 @media (prefers-reduced-motion: reduce) {
+  .spill.go .cup { animation: none; transform: translate(-6px, 4px) rotate(-96deg); }
+  .spill.go .puddle { animation: none; transform: scaleX(1); opacity: 0.92; }
+  .spill.go .drop { animation: none; }
   #reject.escaped, .hint, .dummies summary::after { transition: none; }
 }
 
@@ -695,6 +770,7 @@ html:not(.js) body { padding-bottom: 0; }
 }
 
 @media (max-width: 720px) {
+  .slide.sede { padding-bottom: 110px; }
   .panel { padding-top: 64px; padding-bottom: 72px; }
   .cv-section { padding-top: 56px; padding-bottom: 56px; }
   .slide { grid-template-columns: 1fr; gap: 20px; }

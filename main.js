@@ -394,8 +394,6 @@ const cookiesTitle = document.getElementById("cookiesTitle");
 const cookiesText = document.getElementById("cookiesText");
 const accept = document.getElementById("accept");
 const reject = document.getElementById("reject");
-const rejectLabels = ["No", "Que no", "Casi", "Ni de chiste", "Ok, ya", "Aceptar"];
-let escapes = 0;
 
 function acceptCookies() {
   cookiesTitle.textContent = "Gracias";
@@ -406,7 +404,6 @@ function acceptCookies() {
 }
 
 function escape(e) {
-  if (escapes >= rejectLabels.length) return;
   if (e) e.preventDefault();
   const w = reject.offsetWidth + 24;
   const h = reject.offsetHeight + 24;
@@ -421,8 +418,6 @@ function escape(e) {
   const y = 12 + Math.random() * (window.innerHeight - h - 130);
   reject.style.left = x + "px";
   reject.style.top = y + "px";
-  reject.textContent = rejectLabels[escapes];
-  escapes++;
 }
 
 reject.addEventListener("pointerenter", (e) => {
@@ -432,12 +427,10 @@ reject.addEventListener("pointerdown", escape);
 reject.addEventListener("keydown", (e) => {
   if (e.key === " " || e.key === "Enter") {
     escape(e);
-    if (escapes < rejectLabels.length) accept.focus();
+    accept.focus();
   }
 });
-reject.addEventListener("click", () => {
-  if (escapes >= rejectLabels.length) acceptCookies();
-});
+reject.addEventListener("click", (e) => escape(e));
 accept.addEventListener("click", acceptCookies);
 
 document.querySelectorAll(".dots").forEach((el) => {
@@ -447,5 +440,29 @@ document.querySelectorAll(".dots").forEach((el) => {
   for (let i = 0; i < total; i++) html += i < filled ? "<i></i>" : '<i class="todo"></i>';
   el.innerHTML = html;
 });
+
+const spill = document.querySelector(".spill");
+if (spill) {
+  const spillIt = () => spill.classList.add("go");
+  if ("IntersectionObserver" in window) {
+    const watcher = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting) {
+            spillIt();
+            watcher.disconnect();
+          }
+        });
+      },
+      { rootMargin: "0px 0px -60% 0px" }
+    );
+    watcher.observe(spill);
+  }
+  spill.querySelector(".cup").addEventListener("click", () => {
+    spill.classList.remove("go");
+    spill.offsetWidth;
+    spillIt();
+  });
+}
 
 setMix(saved);
