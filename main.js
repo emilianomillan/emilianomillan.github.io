@@ -7,15 +7,7 @@ const stops = [
 ];
 const colorKeys = ["bg", "ink", "muted", "accent", "line"];
 const weekend = 5 / 7;
-const seekLabels = [
-  "un lunes a las 8 de la mañana",
-  "un martes a las 10:30",
-  "un miércoles a la 1 de la tarde",
-  "un jueves a las 4:30 de la tarde",
-  "un viernes a las 7 de la noche",
-  "un sábado a la 1:30 de la mañana",
-  "un domingo a las 7 de la mañana",
-];
+const seekLabels = ["un lunes", "un martes", "un miércoles", "un jueves", "un viernes", "un sábado", "un domingo"];
 const dayNames = ["Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado", "Domingo"];
 
 const root = document.documentElement;
